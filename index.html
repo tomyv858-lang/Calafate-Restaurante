@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calafate Restaurante — Cocina Patagónica y Parrilla</title>
+  <meta name="description" content="Calafate Restaurante: cocina patagónica y parrilla contemporánea en Ciudad de los Valles, Pudahuel. Revisa nuestra carta, ambiente y reserva tu mesa por WhatsApp.">
+  <meta property="og:title" content="Calafate Restaurante">
+  <meta property="og:description" content="Cocina patagónica y parrilla contemporánea en Ciudad de los Valles, Pudahuel.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef0f5;
+      --surface: #ffffff;
+      --surface-soft: #e3e6f0;
+      --tx: #1c1d33;
+      --tx-muted: #4b4e6d;
+      --ac: #38377a;
+      --ac-hover: #29285c;
+      --ln: #c4c6da;
+      --br: #8c3b2a;
+      --br-soft: rgba(140, 59, 42, 0.1);
+      --shadow: 0 10px 30px rgba(28, 29, 51, 0.08);
+      --radius: 18px;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0);
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #14152b;
+        --surface: #1d1f3a;
+        --surface-soft: #252849;
+        --tx: #e9eaf4;
+        --tx-muted: #b0b3d1;
+        --ac: #aeacf0;
+        --ac-hover: #c5c3f8;
+        --ln: #36385c;
+        --br: #e59a82;
+        --br-soft: rgba(229, 154, 130, 0.14);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #14152b;
+      --surface: #1d1f3a;
+      --surface-soft: #252849;
+      --tx: #e9eaf4;
+      --tx-muted: #b0b3d1;
+      --ac: #aeacf0;
+      --ac-hover: #c5c3f8;
+      --ln: #36385c;
+      --br: #e59a82;
+      --br-soft: rgba(229, 154, 130, 0.14);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 16.5px/1.6 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Top Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      border-bottom: 1px solid var(--ln);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+      gap: 1rem;
+    }
+    .brand {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ac);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--tx);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--ac); }
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--ln);
+      color: var(--tx);
+      border-radius: 99px;
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .theme-btn:hover { border-color: var(--ac); }
+
+    /* Hero */
+    header.hero {
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--ln);
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--br-soft);
+      color: var(--br);
+      padding: 0.3rem 0.8rem;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1, h2, h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      line-height: 1.08;
+      margin-top: 0;
+    }
+    h1 {
+      font-size: clamp(3.2rem, 13vw, 6.2rem);
+      color: var(--ac);
+      margin-bottom: 0.3em;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      font-size: clamp(1.1rem, 2.6vw, 1.3rem);
+      color: var(--tx-muted);
+      max-width: 34rem;
+      margin: 0 0 1.8rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.8rem 1.35rem;
+      border: 2px solid var(--ac);
+      border-radius: 99px;
+      color: var(--ac);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      background: transparent;
+      font-size: 0.96rem;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--ac);
+      color: var(--bg);
+    }
+    .btn-primary:hover {
+      background: var(--ac-hover);
+      border-color: var(--ac-hover);
+    }
+    .btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--br);
+      outline-offset: 2px;
+    }
+
+    /* Sections */
+    section { padding: 3.5rem 0; }
+    section h2 {
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      color: var(--ac);
+      margin-bottom: 0.5rem;
+    }
+    .section-lead {
+      color: var(--tx-muted);
+      margin: 0 0 1.8rem;
+      max-width: 38rem;
+    }
+
+    /* Filter pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+    .filter-pill {
+      padding: 0.48rem 1rem;
+      border-radius: 99px;
+      border: 1px solid var(--ln);
+      background: var(--surface);
+      color: var(--tx);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: var(--bg);
+    }
+
+    /* Menu grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--ln);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .menu-card.hidden { display: none; }
+    .menu-card h3 {
+      color: var(--br);
+      font-size: 1.25rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--ln);
+    }
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .menu-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--ln);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .menu-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ac);
+      background: var(--surface-soft);
+      padding: 0.15rem 0.55rem;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    /* Experience / El lugar */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .feature-box {
+      background: var(--surface);
+      border: 1px solid var(--ln);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .feature-box strong {
+      display: block;
+      color: var(--ac);
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+    }
+    .feature-box span {
+      color: var(--tx-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Reservation builder */
+    .reserve-card {
+      background: var(--surface);
+      border: 1px solid var(--ln);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--tx);
+    }
+    input, select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--ln);
+      background: var(--bg);
+      color: var(--tx);
+      font: inherit;
+      font-size: 0.95rem;
+    }
+
+    /* Visit */
+    .visit-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--ln);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--ln);
+      padding: 2.2rem 0 3rem;
+      color: var(--tx-muted);
+      font-size: 0.93rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-inner a { color: var(--ac); text-decoration: none; font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .nav-links .hide-mobile { display: none; }
+      header.hero { padding: 3rem 0 2.5rem; }
+      section { padding: 2.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Navegación principal">
+    <div class="container nav-inner">
+      <a class="brand" href="#">Calafate</a>
+      <ul class="nav-links">
+        <li class="hide-mobile"><a href="#carta">La carta</a></li>
+        <li class="hide-mobile"><a href="#lugar">El lugar</a></li>
+        <li class="hide-mobile"><a href="#reservar">Reservar</a></li>
+        <li><button class="theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema">Modo oscuro</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">Ciudad de los Valles · Pudahuel</span>
+      <h1>Calafate</h1>
+      <p>Cocina patagónica y parrilla contemporánea en Santiago. Cortes madurados, sabores del sur, coctelería de autor y noches con música en vivo.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#reservar">Reservar por WhatsApp</a>
+        <a class="btn" href="#carta">Ver la carta</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Av.+Del+Canal+19591,+Pudahuel" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="carta">
+      <h2>La carta</h2>
+      <p class="section-lead">Filtra por categoría para explorar nuestras preparaciones destacadas.</p>
+
+      <div class="filters" role="tablist" aria-label="Categorías de la carta">
+        <button class="filter-pill active" data-filter="all" type="button">Todo</button>
+        <button class="filter-pill" data-filter="parrilla" type="button">Parrilla</button>
+        <button class="filter-pill" data-filter="mar" type="button">Sur y Mar</button>
+        <button class="filter-pill" data-filter="pastas" type="button">Acompañamientos y Pastas</button>
+        <button class="filter-pill" data-filter="bebidas" type="button">Para beber</button>
+        <button class="filter-pill" data-filter="postres" type="button">Postres</button>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card" data-category="parrilla">
+          <h3>Parrilla</h3>
+          <ul class="menu-list">
+            <li><span>Lomo vetado</span><span class="item-tag">Favorito</span></li>
+            <li><span>Lomo liso</span></li>
+            <li><span>Cortes madurados y wagyu</span><span class="item-tag">Premium</span></li>
+            <li><span>Opciones para compartir</span></li>
+          </ul>
+        </article>
+
+        <article class="menu-card" data-category="mar">
+          <h3>Sabores del sur y del mar</h3>
+          <ul class="menu-list">
+            <li><span>Merluza austral</span><span class="item-tag">Patagonia</span></li>
+            <li><span>Centolla</span></li>
+            <li><span>Pulmay</span><span class="item-tag">Típico</span></li>
+            <li><span>Tabla de mariscos</span></li>
+            <li><span>Ceviche mixto</span></li>
+          </ul>
+        </article>
+
+        <article class="menu-card" data-category="pastas">
+          <h3>Acompañamientos y pastas</h3>
+          <ul class="menu-list">
+            <li><span>Puré al merkén</span></li>
+            <li><span>Puré de calafate</span><span class="item-tag">De la casa</span></li>
+            <li><span>Risottos</span></li>
+            <li><span>Fettuccini al pesto</span></li>
+          </ul>
+        </article>
+
+        <article class="menu-card" data-category="bebidas">
+          <h3>Para beber</h3>
+          <ul class="menu-list">
+            <li><span>Calafate Sour Catedral</span><span class="item-tag">Imperdible</span></li>
+            <li><span>Mojito con calafate</span></li>
+            <li><span>Pisco sour nacional</span></li>
+            <li><span>Ramazzotti</span></li>
+            <li><span>Piña colada sin alcohol</span></li>
+            <li><span>Jugo de mango</span></li>
+            <li><span>Cava de vinos</span></li>
+          </ul>
+        </article>
+
+        <article class="menu-card" data-category="postres">
+          <h3>Postres</h3>
+          <ul class="menu-list">
+            <li><span>Torta Amor</span><span class="item-tag">Clásico</span></li>
+            <li><span>Torta de chocolate intenso</span></li>
+            <li><span>Panacota</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="lugar">
+      <h2>El lugar</h2>
+      <p class="section-lead">Un espacio cálido con dos ambientes y terraza al aire libre, ideal para almuerzos familiares, cenas y celebraciones. También hay noches de música en vivo, magia y fechas temáticas.</p>
+      <div class="features-grid">
+        <div class="feature-box">
+          <strong>Estacionamiento privado</strong>
+          <span>Gratuito y cómodo para todos nuestros visitantes.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Pet friendly</strong>
+          <span>Tu mascota es bienvenida en nuestra terraza al aire libre.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Acceso universal</strong>
+          <span>Espacios habilitados y acceso para silla de ruedas.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Eventos en vivo</strong>
+          <span>Noches de música en vivo, magia y fechas temáticas.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservar">
+      <h2>Reserva tu mesa</h2>
+      <p class="section-lead">Completa los datos y te llevamos directo a WhatsApp con el mensaje listo para enviar.</p>
+      <div class="reserve-card">
+        <form id="reserveForm">
+          <div class="form-grid">
+            <div>
+              <label for="guestName">Tu nombre</label>
+              <input id="guestName" type="text" placeholder="Ej. Camila" required>
+            </div>
+            <div>
+              <label for="guestCount">Personas</label>
+              <select id="guestCount">
+                <option value="2">2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4" selected>4 personas</option>
+                <option value="5">5 personas</option>
+                <option value="6">6 personas</option>
+                <option value="8+">8 o más</option>
+              </select>
+            </div>
+            <div>
+              <label for="guestDate">Fecha</label>
+              <input id="guestDate" type="date" required>
+            </div>
+            <div>
+              <label for="guestTime">Hora</label>
+              <select id="guestTime">
+                <option>13:00</option>
+                <option>14:00</option>
+                <option>15:00</option>
+                <option>19:30</option>
+                <option selected>20:30</option>
+                <option>21:30</option>
+              </select>
+            </div>
+            <div>
+              <label for="guestZone">Ambiente</label>
+              <select id="guestZone">
+                <option>Terraza al aire libre</option>
+                <option>Salón interior</option>
+                <option>Me es indiferente</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Enviar reserva por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="visitanos">
+      <div class="visit-box">
+        <h2>Visítanos</h2>
+        <p class="section-lead" style="margin-bottom:1.25rem">Av. Del Canal 19591, Ciudad de los Valles, Pudahuel, Santiago.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Av.+Del+Canal+19591,+Pudahuel" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn" href="tel:+56934421020">Llamar: +56 9 3442 1020</a>
+          <a class="btn" href="https://www.instagram.com/calafate_restaurante_/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Calafate Restaurante · Ciudad de los Valles, Pudahuel.</span>
+      <a href="tel:+56934421020">Reservas: +56 9 3442 1020</a>
+    </div>
+  </footer>
+
+  <script>
+    // Tema claro / oscuro con persistencia
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('calafate-theme');
+
+    if (savedTheme) {
+      root.setAttribute('data-theme', savedTheme);
+      toggle.textContent = savedTheme === 'dark' ? 'Modo claro' : 'Modo oscuro';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      toggle.textContent = 'Modo claro';
+    }
+
+    toggle.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const next = isDark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('calafate-theme', next);
+      toggle.textContent = next === 'dark' ? 'Modo claro' : 'Modo oscuro';
+    });
+
+    // Filtro de categorías de la carta
+    const pills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('.menu-card');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.dataset.filter;
+        cards.forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    // Generador de mensaje de WhatsApp
+    const dateInput = document.getElementById('guestDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    document.getElementById('reserveForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const people = document.getElementById('guestCount').value;
+      const date = document.getElementById('guestDate').value;
+      const time = document.getElementById('guestTime').value;
+      const zone = document.getElementById('guestZone').value;
+
+      const msg = `Hola Calafate, soy ${name}. Me gustaría reservar una mesa para ${people} personas el ${date} a las ${time} hrs (${zone}).`;
+      window.open(`https://wa.me/56934421020?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
